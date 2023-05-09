@@ -25,6 +25,8 @@ Le comportement du panneau inférieur diffère légèrement du panneau latéral 
 ## Configurations ##
 * **legendInPanel** _boolean_. En mode bureau, afficher la légende dans : **true** : les panneaux / **false** : dans la fenêtre de dialogue
 * **addFeaturetoLayer** _boolean_. Dans le résultat de recherche, le bouton ajouter l'objet dans une couche **true** : afficher le bouton / **false** : ne pas afficher le bouton
+![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/90412486/f72cef2f-d47a-4b2e-a7b2-a2a4f0373f63)
+
 * **customFeatureTitle** _boolean_. Le titre de la fenêtre d'interrogation de la carte **true** : un nom défini dans le fichier de traduction / **false** : le nom de la couche (par défaut dans IGO2)
 * **minSearchTermLength** _number_. Dans une recherche, le nombre de caractères minimums écrits dans le searchbar avant d'initier une recherche. Par défaut : **2**.
 * **customFeatureDetails** _boolean_. **true** : utiliser le composant "feature-details-custom" pour afficher des informations personnalisées tels que des tableaux, graphiques, etc / **false** : utiliser le composant feature-details par défaut avec le template de style tableau (conforme au système de design) qui affiche chacun des attributs de l'élément. La condition est dans le template de "feature-info".
