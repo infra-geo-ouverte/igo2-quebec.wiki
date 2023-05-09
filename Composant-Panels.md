@@ -23,6 +23,7 @@ La gestion de l'affichage de ces informations est géré par des inputs booléen
 Le comportement du panneau inférieur diffère légèrement du panneau latéral en fonction du comportement du clavier sur les appareils mobiles.
 
 ## Configurations ##
+*  **hasLegendButton** _boolean_. **true** : afficher le bouton de légende dans la carte
 * **legendInPanel** _boolean_. En mode bureau, afficher la légende dans : **true** : les panneaux / **false** : dans la fenêtre de dialogue
 * **addFeaturetoLayer** _boolean_. Dans le résultat de recherche, le bouton ajouter l'objet dans une couche **true** : afficher le bouton / **false** : ne pas afficher le bouton.  
 
