@@ -22,11 +22,12 @@ La gestion de l'affichage de ces informations est géré par des inputs booléen
 
 Le comportement du panneau inférieur diffère légèrement du panneau latéral en fonction du comportement du clavier sur les appareils mobiles.
 
-***
-
 ## Configurations ##
 * **legendInPanel** _boolean_. En mode bureau, afficher la légende dans : **true** : les panneaux / **false** : dans la fenêtre de dialogue
 * **addFeaturetoLayer** _boolean_. Dans le résultat de recherche, le bouton ajouter l'objet dans une couche **true** : afficher le bouton / **false** : ne pas afficher le bouton
 * **customFeatureTitle** _boolean_. Le titre de la fenêtre d'interrogation de la carte **true** : un nom défini dans le fichier de traduction / **false** : le nom de la couche (par défaut dans IGO2)
 * **minSearchTermLength** _number_. Dans une recherche, le nombre de caractères minimums écrits dans le searchbar avant d'initier une recherche. Par défaut : **2**.
 * **customFeatureDetails** _boolean_. **true** : utiliser le composant "feature-details-custom" pour afficher des informations personnalisées tels que des tableaux, graphiques, etc / **false** : utiliser le composant feature-details par défaut avec le template de style tableau (conforme au système de design) qui affiche chacun des attributs de l'élément. La condition est dans le template de "feature-info".
+
+## Notes additionnelles ##
+Dans le composant "feature-details", la variable "title" est utilisée pour le tooltip lorsque l'utilisateur survole un attribut. Il serait intéressant dans le futur de pouvoir remplacer cette variable par une méthode qui permettrait de personnaliser le tooltip selon l'attribut (ex : afficher le nom complet de la clef de l'attribut tronqué / détails additionnels tels que l'unité de mesure)
