@@ -31,7 +31,13 @@ Le comportement du panneau inférieur diffère légèrement du panneau latéral 
 
 * **customFeatureTitle** _boolean_. Le titre de la fenêtre d'interrogation de la carte **true** : un nom défini dans le fichier de traduction / **false** : le nom de la couche (par défaut dans IGO2)
 * **minSearchTermLength** _number_. Dans une recherche, le nombre de caractères minimums écrits dans le searchbar avant d'initier une recherche. Par défaut : **2**.
-* **customFeatureDetails** _boolean_. **true** : utiliser le composant "feature-details-custom" pour afficher des informations personnalisées tels que des tableaux, graphiques, etc / **false** : utiliser le composant feature-details par défaut avec le template de style tableau (conforme au système de design) qui affiche chacun des attributs de l'élément. La condition est dans le template de "feature-info".
+* **customFeatureDetails** _boolean_. **true** : utiliser le composant "feature-details-custom" pour afficher des informations personnalisées tels que des tableaux, graphiques, etc / **false** : utiliser le composant feature-details par défaut avec le template de style tableau (conforme au système de design) qui affiche chacun des attributs de l'élément. La condition est dans le template de "feature-info".  
+
+## Imports locaux de la lib ##
+Certains fichiers ont été importés localement au besoin, il suffit de changer les référence pour utiliser ceux de [IGO2-Lib](https://github.com/infra-geo-ouverte/igo2-lib)
+* **[SearchState](https://github.com/infra-geo-ouverte/igo2-lib/blob/5733396a7eb7b074462613bf0a013118e28e857d/packages/integration/src/lib/search/search.state.ts)** permet de personnalisé la surbrillance des objets sélectionnés dans la carte.
+* **[iCherche](https://github.com/infra-geo-ouverte/igo2-lib/blob/5733396a7eb7b074462613bf0a013118e28e857d/packages/geo/src/lib/search/shared/sources/icherche.ts)** permet de personnaliser les sources de recherche
+* **[SearchResultTool](https://github.com/infra-geo-ouverte/igo2-lib/blob/5733396a7eb7b074462613bf0a013118e28e857d/packages/integration/src/lib/search/search-results-tool/search-results-tool.component.ts)** permet de personnaliser le comportement de la recherche
 
 ## Notes additionnelles ##
 Dans le composant "feature-details", la variable "title" est utilisée pour le tooltip lorsque l'utilisateur survole un attribut. Il serait intéressant dans le futur de pouvoir remplacer cette variable par une méthode qui permettrait de personnaliser le tooltip selon l'attribut (ex : afficher le nom complet de la clef de l'attribut tronqué / détails additionnels tels que l'unité de mesure)
