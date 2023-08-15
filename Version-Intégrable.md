@@ -1,7 +1,17 @@
+- [Aperçu](#aperçu)
 - [Configurations de la version intégrable](#configurations-de-la-version-intégrable-useembeddedversion)
 - [Simple Filters](#configurations-des-filtres-simplefilters)
 - [Simple Feature List](#configurations-de-la-liste-simplefeaturelist)
-- [Interfaces pertinents](#interfaces)
+- [Interfaces pertinents](#interfaces-pertinents)
+
+# Aperçu
+La version intégrable permet de combiner la carte d'IGO2 avec des filtres et une liste pour afficher les résultats. Les mises-en-pages supportées sont les suivantes:
+- Carte seulement (avec `showMap = true` sans `simpleFilters` et `simpleFeatureList`)
+- Liste seulement (avec `showMap = false` et `simpleFeatureList` sans `simpleFilters`)
+- Carte et filtres (avec `showMap = true` et `simpleFilters` sans `simpleFeatureList`)
+- Carte et liste (avec `showMap = true` et `simpleFeatureList` sans `simpleFilters`)
+- Filtres et liste (avec `showMap = false`, `simpleFilters` et `simpleFeatureList`)
+- Carte, filtres et liste (avec `showMap = true`, `simpleFilters` et `simpleFeatureList`)
 
 # Configurations de la version intégrable `useEmbeddedVersion`
 | Configuration | Type | Description |
@@ -11,7 +21,7 @@
 | `simpleFilters` | Object | Permet de définir les filtres qui seront possibles pour filtrer les entités, ce qui sera reflété dans la carte et la liste s'ils sont visibles. Sans la configuration `simpleFilters`, les filtres ne sont pas visibles. |
 | `simpleFeatureList` | Object | Permet de configurer la liste, les attributs qui seront présents pour chaque entité ainsi que la configuration pour le nombre de résultats par page et le triage des résultats. Sans la configuration `simpleFeatureList`, la liste n'est pas visible |
 
-Exemple:
+Exemple complet avec la carte, les filtres et la liste:
 ```
 "useEmbeddedVersion": {
     "layerId": "dq2",
@@ -73,16 +83,28 @@ Exemple:
 | `sortBy` | Object | Configuration des attributs qui utilisés pour le triage des résultats. Voir [sortBy](#configurations-de-triage-sortby) |
 | `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste |
 | `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste |
-| `paginator` | Object |  |
+| `paginator` | Object | Configurations pour le paginateur. Voir [paginator](#configurations-du-paginateur-paginator) |
+
+## Configurations du paginateur `paginator`
+| Configuration | Type | Description |
+| --- | --- | --- |
+| `pageSizeOptions` | number[] | Configuration optionelle pour indiquer les options pour le nombre de résultats affichés par page dans la liste. Sans cette configuration, les valeurs de défaut seront appliquées (`[1, 2, 5, 10, 25]`) |
+| `pageSize` | number | Configuration optionelle pour indiquer le nombre de résultats affichés quand l'application est initialisée. Sans cette configuration, la valeur de défaut sera appliquée (`5`) |
+| `showFirstLastPageButtons` | boolean | Indique si les boutons pour sauter à la première/dernière page sont visibles |
+| `showPreviousNextPageButtons` | boolean | Indique si les boutons pour sauter à la prochaine/dernière page sont visibles |
 
 
 ## Configurations de triage `sortBy`
+| Configuration | Type | Description |
+| --- | --- | --- |
+| `default` | [SortBy](#sortby) | Le type qui sera utilisé pour trier les entités dans la liste par défaut. À noter: encore une fois, le type doit être un type valide de terrAPI (parmi la liste acceptable et qui retourne des types multipolygon ou polygon) |
+| `attributes` | [SimpleFilter](#simplefilter)[] | Définit les attributs qui sont possibles d'utiliser pour faire le triage des résultats dans la liste |
 
 
-# Interfaces 
+# Interfaces Pertinents 
 ### `SimpleFilter` 
 - `type`: Doivent provenir du champ `properties` de chaque `Feature` ou des [types de terrAPI](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types). À noter: seulement les types de terrAPI en polygone/multipolygone peuvent être utilisés et les autres types seront rejettés. De plus, certains types de terrAPI sont problématique (e.g. `codes-postaux`) donc tout type qui ne retourne aucun résultat pour **toutes** les entités ne sera pas affiché
-- `description`: Description de ce filtre qui peut être choisi par l'utilisateur.
+- `description`: Description de ce filtre qui peut être choisi par l'utilisateur. La description sera affichée dans l'application.
 
 ```
 interface SimpleFilter {
@@ -106,6 +128,12 @@ interface AttributeOrder {
   }
 ```
 
+### `SortBy`
+```
+interface SortBy {
+    attributeName: string; // the attribute used for the sort
+  }
+```
 
 
 
