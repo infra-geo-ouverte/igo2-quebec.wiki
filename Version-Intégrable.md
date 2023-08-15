@@ -63,17 +63,47 @@ Exemple:
 # Configurations des filtres `simpleFilters`
 | Configuration | Type | Description |
 | --- | --- | --- |
-| `filters` | [SimpleFilter](#simplefilter)[]| Liste de filtres qui seront affichés. Les descriptions peuvent être choisis par l'utilisateur - et ne doivent pas être unique - mais les types doivent provenir du champ `properties` de chaque `Feature` ou des [types de terrAPI](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types). À noter: seulement les types de terrAPI en polygone/multipolygone peuvent être utilisés et les autres types seront rejettés |
+| `filters` | [SimpleFilter](#simplefilter)[]| Liste de filtres qui seront affichés. |
+| `uniqueAttribute` | string | La propriété unique de chaque `Feature` dans la couche (`Feature.properties`). Cet attribut permet l'utilisation des types de terrAPI dans les filtres. Sans cette configuration, aucun filtre qui utilise un type de terrAPI ne peut être affiché et utilisé |
 
 # Configurations de la liste `simpleFeatureList`
+| Configuration | Type | Description |
+| --- | --- | --- |
+| `attributeOrder` | [AttributeOrder](#attributeorder)[] | Configuration des informations qui seront visibles dans la liste pour chaque entité |
+| `sortBy` | Object | Configuration des attributs qui utilisés pour le triage des résultats. Voir [sortBy](#configurations-de-triage-sortby) |
+| `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste |
+| `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste |
+| `paginator` | Object |  |
+
+
+## Configurations de triage `sortBy`
+
 
 # Interfaces 
-### `SimpleFilter`
+### `SimpleFilter` 
+- `type`: Doivent provenir du champ `properties` de chaque `Feature` ou des [types de terrAPI](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types). À noter: seulement les types de terrAPI en polygone/multipolygone peuvent être utilisés et les autres types seront rejettés. De plus, certains types de terrAPI sont problématique (e.g. `codes-postaux`) donc tout type qui ne retourne aucun résultat pour **toutes** les entités ne sera pas affiché
+- `description`: Description de ce filtre qui peut être choisi par l'utilisateur.
+
 ```
 interface SimpleFilter {
 	type: string;
 	description: string;
 }
+```
+
+### `AttributeOrder`
+- `attributeName`: Champ qui définit le type (comme dans [SimpleFilter](#simplefilter)).
+- `personalizedFormatting`: Champ qui permet de combiner du texte avec des types (soit de terrAPI ou des propriétés). À noter: si ce champ existe, attributeName n'est plus nécessaire, car les types seront recherchés dans le personalizedFormatting.
+- `description`: Description aléatoire (comme dans [SimpleFilter](#simplefilter)).
+- `header`: 3 styles définis existent déjà: `title` (bleu, gras, charactères larges), `standard`(noir, charactères moyens), `small` (noir, charactères petits). 
+
+```
+interface AttributeOrder {
+    attributeName: string; // name of the attribute in the data source
+    personalizedFormatting?: string; // string used to merge multiple attributes
+    description?: string; // description to put in front of the value of the attribute
+    header?: string; // HTML header to use (ex. "small")
+  }
 ```
 
 
