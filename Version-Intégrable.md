@@ -13,6 +13,11 @@ La version intégrable permet de combiner la carte d'IGO2 avec des filtres et un
 - Filtres et liste (avec `showMap = false`, `simpleFilters` et `simpleFeatureList`)
 - Carte, filtres et liste (avec `showMap = true`, `simpleFilters` et `simpleFeatureList`)
 
+### Types acceptées
+Les types sont utilisés pour créer des filtres (pour filtrer en fonction de ce type), afficher des informations (afficher la valeur correspondante au type pour chaque résultat de recherche), et pour trier les résultats de recherche. Voici comment ils sont employés 
+- Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Chaque `Feature` contient un champ `properties`, qui possède des types (e.g. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. Le terme `property` sera utilisé pour indiquer les types qui proviennent des `properties` dans les objets `Feature`.
+- D'autres types sont permis dans cette application et ils proviennent de terrAPI (voir la [liste de types acceptées](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types)). Parmi ces types, seulement les `Polygon` et `Multipolygon` sont acceptés. Parmi ces types même, certains sont problématiques (e.g. `codes-postaux`), car ils ne retournent rien (voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=codes-postaux&loc=-74.0068,45.7767) qui échoue et voici ce que devrait être [retourné](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=mrc&loc=-74.0068,45.7767) avec un type qui fonctionne - `mrc`).
+
 # Configurations de la version intégrable `useEmbeddedVersion`
 | Configuration | Type | Description |
 | --- | --- | --- |
@@ -89,7 +94,7 @@ Exemple complet avec la carte, les filtres et la liste:
 | Configuration | Type | Description |
 | --- | --- | --- |
 | `pageSizeOptions` | number[] | Configuration optionelle pour indiquer les options pour le nombre de résultats affichés par page dans la liste. Sans cette configuration, les valeurs de défaut seront appliquées (`[1, 2, 5, 10, 25]`) |
-| `pageSize` | number | Configuration optionelle pour indiquer le nombre de résultats affichés quand l'application est initialisée. Sans cette configuration, la valeur de défaut sera appliquée (`5`) |
+| `pageSize` | number | Configuration optionelle pour indiquer le nombre de résultats affichés quand l'application est initialisée. Si `pageSize` n'est pas fourni ou que la valeur ne correspond pas à une valeur dans la liste `pageSizeOptions`, la valeur de défaut sera appliquée (le premier nombre dans la liste `pageSizeOptions`) |
 | `showFirstLastPageButtons` | boolean | Indique si les boutons pour sauter à la première/dernière page sont visibles |
 | `showPreviousNextPageButtons` | boolean | Indique si les boutons pour sauter à la prochaine/dernière page sont visibles |
 
