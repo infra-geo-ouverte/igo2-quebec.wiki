@@ -13,7 +13,22 @@ La version intégrable permet de combiner la carte d'IGO2 avec des filtres et un
 - Filtres et liste (avec `showMap = false`, `simpleFilters` et `simpleFeatureList`)
 - Carte, filtres et liste (avec `showMap = true`, `simpleFilters` et `simpleFeatureList`)
 
-### Types acceptés
+## Capacités principales
+### Filtres
+- Filtrer les entités dans la carte et dans la liste en fonction des filtres appliquées
+- Effacer les filtres pour réinitialiser les stations
+
+### Carte
+- Interagir avec la carte pour visualiser les résultats de recherche
+- Cliquer sur des stations dans la carte pour les voir dans la liste: cliquer sur une station invalidera tous les filtres appliqués
+
+### Liste
+- Voir les attributs désirés pour chaque station
+- Cadrer sur des éléments dans la carte en cliquant sur les titres des stations dans la liste
+- Trier les résultats en fonction de certains attributs
+- Modifier le nombre de résultats par page
+
+## Types acceptés
 Les types sont utilisés pour créer des filtres (pour filtrer en fonction de ce type), afficher des informations (afficher la valeur correspondante au type pour chaque résultat de recherche), et pour trier les résultats de recherche. Voici comment ils sont employés 
 - Types `properties`: Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Chaque `Feature` contient un champ `properties`, qui possède des types (ex. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. 
 - Types `terrAPI`: D'autres types sont permis dans cette application et ils proviennent de terrAPI (voir la [liste de types acceptées](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types)). Parmi ces types, seulement les types qui sont tracés avec une géométrie `Polygon` ou `Multipolygon` sont acceptés. Parmi ces types même, certains sont problématiques (ex. `codes-postaux`), car ils ne retournent rien (voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=codes-postaux&loc=-74.0068,45.7767) qui échoue et voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=mrc&loc=-74.0068,45.7767) de ce qui est retourné avec un type qui fonctionne: `mrc`). Tout type qui retourne rien pour **tous** les résultats de recherche possibles ne sera pas utilisé dans l'application, même si elle est définie dans les fichiers de configuration. Un dernier cas existe: certains types de terrAPI qui respectent les critères de géométrie sont seulement disponibles dans certains endroits au Québec (ex. `arrondissements`). Dans ce cas, le type est accepté dans l'application et les résultats qui n'ont pas d'arrondissements associés auront un `N/D` associé.
@@ -122,9 +137,9 @@ interface SimpleFilter {
 
 ### `AttributeOrder`
 - `attributeName`: Champ qui définit le type (comme dans [SimpleFilter](#simplefilter)). Champ optionnel si `personalizedFormatting` existe
-- `personalizedFormatting`: Champ qui permet de combiner du texte avec des types (soit de terrAPI ou des propriétés). Si ce champ existe, attributeName n'est plus nécessaire, car les types seront recherchés dans le personalizedFormatting.
+- `personalizedFormatting`: Champ qui permet de combiner du texte avec des types (soit de terrAPI ou des propriétés). Les variables pour les types doivent être inclus entre crochets (ex. `[adressebur]`). Si le champ `personalizedFormatting` existe, `attributeName` n'est plus nécessaire, car les types seront recherchés dans les crochets du `personalizedFormatting`.
 - `description`: Description qui sera visible (comme dans [SimpleFilter](#simplefilter)).
-- `header`: Permet une configuration du style pour les attributs. 3 styles définis existent déjà: `title` (bleu, gras, charactères larges), `standard`(noir, charactères moyens), `small` (noir, charactères petits). 
+- `header`: Permet une configuration du style pour les attributs. 3 styles définis existent déjà: `title` (bleu, gras, charactères larges), `standard`(noir, charactères moyens), `small` (noir, charactères petits). Pour tout attribut désigné avec un `title`, cet attribut devient cliquable dans la liste. Une fois qu'elle est cliquée, la carte (si elle est visible) se centrera sur sa localisation. 
 
 ```
 interface AttributeOrder {
