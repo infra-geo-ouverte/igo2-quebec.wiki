@@ -3,6 +3,7 @@
 - [Simple Filters](#configurations-des-filtres-simplefilters)
 - [Simple Feature List](#configurations-de-la-liste-simplefeaturelist)
 - [Interfaces pertinents](#interfaces-pertinents)
+- [Configurations additionnelles](#configurations-additionelles)
 
 # Aperçu
 La version intégrable permet de combiner la carte d'IGO2 avec des filtres et une liste pour afficher les résultats. Les mises-en-pages supportées dans le fichier `config.json` sont les suivantes:
@@ -24,11 +25,12 @@ La version intégrable permet de combiner la carte d'IGO2 avec des filtres et un
 
 ### Liste
 - Voir les attributs désirés pour les résultats de recherche
+- Enlever des filtres 
 - Cadrer sur des éléments dans la carte en cliquant sur les titres des stations dans la liste
 - Trier les résultats en fonction de certains attributs
 - Modifier le nombre de résultats par page
 
-## Types acceptés
+## Types acceptés dans les champs `type`
 Les types sont utilisés pour créer des filtres (pour filtrer en fonction de ce type), afficher des informations (afficher la valeur correspondante au type pour chaque résultat de recherche), et pour trier les résultats de recherche. Voici comment ils sont employés 
 - Types `properties`: Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Chaque `Feature` contient un champ `properties`, qui possède des types (ex. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. 
 - Types `terrAPI`: D'autres types sont permis dans cette application et ils proviennent de terrAPI (voir la [liste de types acceptées](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types)). Parmi ces types, seulement les types qui sont tracés avec une géométrie `Polygon` ou `Multipolygon` sont acceptés. Parmi ces types même, certains sont problématiques (ex. `codes-postaux`), car ils ne retournent rien (voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=codes-postaux&loc=-74.0068,45.7767) qui échoue et voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=mrc&loc=-74.0068,45.7767) de ce qui est retourné avec un type qui fonctionne: `mrc`). Tout type qui retourne rien pour **tous** les résultats de recherche possibles ne sera pas utilisé dans l'application, même si elle est définie dans les fichiers de configuration. Un dernier cas existe: certains types de terrAPI qui respectent les critères de géométrie sont seulement disponibles dans certains endroits au Québec (ex. `arrondissements`). Dans ce cas, le type est accepté dans l'application et les résultats qui n'ont pas d'arrondissements associés auront un `N/D` associé.
@@ -43,75 +45,67 @@ Les types sont utilisés pour créer des filtres (pour filtrer en fonction de ce
 
 Exemple complet avec la carte, les filtres et la liste:
 ```
-"useEmbeddedVersion": {
+  "useEmbeddedVersion": {
     "layerId": "dq2",
     "showMap": true,
     "simpleFilters": {
       "filters": [
       {"type": "region", "description": "Région"},
+      {"type": "mrc", "description": "MRC"},
       {"type": "responsable", "description": "Responsable"},
-      {"type": "municipalites", "description": "Municipalité"},
-      {"type": "arrondissements", "description": "Arrondissements"}
+      {"type": "arrondissements", "description": "Arrondissement"}
     ],
-    "uniqueAttribute": "adressebur"
+    "uniqueType": "adressebur"
   },
     "simpleFeatureList": {
       "attributeOrder": [
-        {"attributeName": "adressebur", "header": "small"},
-        {"attributeName": "label", "header": "title"},
-        {"attributeName": "region", "description": "Région", "header": "standard"},
-        {"attributeName": "mrc", "description": "MRC", "header": "standard"},
-        {"attributeName": "municipalites", "description": "Municipalité"},
-        {"attributeName": "responsable", "description": "Responsable"},
-        {"attributeName": "telephonebur", "description": "Téléphone"},
-        {"attributeName": "telecopieurbur", "description": "Télécopieur"},
-        {"attributeName": "courriel"},
-        {"attributeName": "arrondissements", "description": "Arrondissements"}
+        {"type": "adressebur", "header": "small"},
+        {"personalizedFormatting": "[label] à [municipalites]", "header": "title"},
+        {"type": "region", "description": "Région", "header": "standard"},
+        {"type": "mrc", "description": "MRC", "header": "standard"},
+        {"type": "responsable", "description": "Responsable"},
+        {"type": "telephonebur", "description": "Téléphone"},
+        {"type": "telecopieurbur", "description": "Télécopieur"},
+        {"type": "courriel"},
+        {"type": "arrondissements", "description": "Arrondissement"}
       ],
       "sortBy": {
-        "default": {"attributeName": "region"},
-        "attributes": [
+        "defaultType": "region",
+        "sortOptions": [
           {"type": "region", "description": "Région"},
-          {"type": "responsable", "description": "Responsable"}
+          {"type": "responsable", "description": "Responsable"},
+          {"type": "municipalites", "description": "Municipalité"}
         ]
       },
       "formatURL": true,
       "formatEmail": true,
       "paginator": {
         "pageSizeOptions": [1,5,10,20,50],
-        "pageSize": 5,
+        "pageSize": 10,
         "showFirstLastPageButtons": true,
         "showPreviousNextPageButtons": true
       }
     }
-  },
+  }
 ```
 
-![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/7ad1dbc2-bf83-4976-9284-49000c036498)
-
+![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/cafec148-4423-4903-8589-5756de9db7dc)
 
 # Configurations des filtres `simpleFilters`
 | Configuration | Type | Description |
 | --- | --- | --- |
 | `filters` | [SimpleFilter](#simplefilter)[]| Liste de filtres qui seront affichés. |
-| `uniqueAttribute` | string | La propriété unique de chaque `Feature` dans la couche (`Feature.properties`). Cet attribut permet l'utilisation des types de terrAPI dans les filtres. Sans cette configuration, aucun filtre qui utilise un type de terrAPI ne peut être affiché et utilisé |
+| `uniqueType` | string | La propriété unique de chaque `Feature` dans la couche (`Feature.properties`). Ce type permet l'utilisation des types de terrAPI dans les filtres. Sans cette configuration, aucun filtre qui utilise un type de terrAPI ne peut être affiché et utilisé. L'API de filtrage qui est utilisée dans la carte ne permet pas des requêtes de plus d'une certaine longueur. Il est important que les données contenues dans `uniqueType` soient de la plus petite longueur possible pour être capable d'appliquer le plus de filtres de terrAPI possible. Si l'erreur se produit, un message d'erreur apparaitra ("La couche est indisponible pour le moment ou vous n'avez pas les permissions requises.") et le dernier filtre appliqué ne sera pas réflété dans la carte |
 
 
 # Configurations de la liste `simpleFeatureList`
 | Configuration | Type | Description |
 | --- | --- | --- |
 | `attributeOrder` | [AttributeOrder](#attributeorder)[] | Configuration des informations qui seront visibles dans la liste pour chaque entité |
-| `sortBy` | Object | Configuration des attributs qui utilisés pour le triage des résultats. Voir [sortBy](#configurations-de-triage-sortby) |
+| `sortBy` | [SortBy](#sortby) | Configuration des attributs qui utilisés pour le triage des résultats |
 | `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste |
 | `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste |
 | `paginator` | Object | Configurations pour le paginateur. Voir [paginator](#configurations-du-paginateur-paginator) |
-
-
-## Configurations de triage `sortBy`
-| Configuration | Type | Description |
-| --- | --- | --- |
-| `default` | [SortBy](#sortby) | Le type qui sera utilisé pour trier les entités dans la liste par défaut. À noter: encore une fois, le type doit être un type valide de terrAPI (parmi la liste acceptable et qui retourne des types multipolygon ou polygon) |
-| `attributes` | [SimpleFilter](#simplefilter)[] | Définit les attributs qui sont possibles d'utiliser pour faire le triage des résultats dans la liste |
 
 
 ## Configurations du paginateur `paginator`
@@ -136,15 +130,16 @@ interface SimpleFilter {
 ```
 
 ### `AttributeOrder`
-- `attributeName`: Champ qui définit le type (comme dans [SimpleFilter](#simplefilter)). Champ optionnel si `personalizedFormatting` existe
-- `personalizedFormatting`: Champ qui permet de combiner du texte avec des types (soit de terrAPI ou des propriétés). Les variables pour les types doivent être inclus entre crochets (ex. `[adressebur]`). Si le champ `personalizedFormatting` existe, `attributeName` n'est plus nécessaire, car les types seront recherchés dans les crochets du `personalizedFormatting`.
+Le terme `attribut` est utilisé pour désigner une ligne d'information que chaque élément contiendra dans la liste
+- `type`: Champ qui définit le type (comme dans [SimpleFilter](#simplefilter)). Champ optionnel si `personalizedFormatting` existe
+- `personalizedFormatting`: Champ qui permet de combiner du texte avec des types (soit de terrAPI ou des propriétés). Les variables pour les types doivent être inclus entre crochets (ex. `[adressebur]`). Si le champ `personalizedFormatting` existe, `type` n'est plus nécessaire, car les types seront recherchés dans les crochets du `personalizedFormatting`.
 - `description`: Description qui sera visible (comme dans [SimpleFilter](#simplefilter)).
 - `header`: Permet une configuration du style pour les attributs. 3 styles définis existent déjà: `title` (bleu, gras, charactères larges), `standard`(noir, charactères moyens), `small` (noir, charactères petits). Pour tout attribut désigné avec un `title`, cet attribut devient cliquable dans la liste. Une fois qu'elle est cliquée, la carte (si elle est visible) se centrera sur sa localisation. 
 
 ```
 interface AttributeOrder {
-    attributeName: string; // name of the attribute in the data source
-    personalizedFormatting?: string; // string used to merge multiple attributes
+    type: string; // name of the type in the data source
+    personalizedFormatting?: string; // string used to merge multiple types
     description?: string; // description to put in front of the value of the attribute
     header?: string; // HTML header to use (ex. "small")
   }
@@ -153,34 +148,38 @@ interface AttributeOrder {
 Exemple de `attributeOrder`:
 ```
 "attributeOrder": [
-  {"attributeName": "adressebur", "header": "small"},
+  {"type": "adressebur", "header": "small"},
   {"personalizedFormatting": "[label] à [municipalites]", "header": "title"},
-  {"attributeName": "region", "description": "Région", "header": "standard"},
-  {"attributeName": "mrc", "description": "MRC", "header": "standard"},
-  {"attributeName": "responsable", "description": "Responsable"},
-  {"attributeName": "telephonebur", "description": "Téléphone"},
-  {"attributeName": "telecopieurbur", "description": "Télécopieur"},
-  {"attributeName": "courriel"},
-  {"attributeName": "arrondissements", "description": "Arrondissement"}
+  {"type": "region", "description": "Région", "header": "standard"},
+  {"type": "mrc", "description": "MRC", "header": "standard"},
+  {"type": "responsable", "description": "Responsable"},
+  {"type": "telephonebur", "description": "Téléphone"},
+  {"type": "telecopieurbur", "description": "Télécopieur"},
+  {"type": "courriel"},
+  {"type": "arrondissements", "description": "Arrondissement"}
 ]
 ```
 ![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/34abb596-a98e-469f-bf15-6382ca678cc1)
 
 
 ### `SortBy`
+- `defaultType`: Le type qui sera utilisé pour trier les entités dans la liste par défaut. À noter: encore une fois, le type doit être un type valide de terrAPI (parmi la liste acceptable et qui retourne des types multipolygon ou polygon)
+- `sortOptions` Définit les types qui sont possibles d'utiliser pour faire le triage des résultats dans la liste
+
 ```
 interface SortBy {
-    attributeName: string; // the attribute used for the sort
+    defaultType: string; // the default type used for the sort
+    sortOptions: SimpleFilter[]; //the options of types that will be available to sort the entities
   }
 ```
 
-# Configurations additionelles
+# Configurations additionnelles
 
 ## `_base.json`
 Pour le moment, la fonctionalité de la carte est telle que seulement les entités qui sont visibles dans la carte sont actualisés dans l'application, donc il faut mettre un zoom assez petit pour pouvoir voir toutes les entités dans la carte. Une valeur de `map.view.zoom` de `4` est recommendée pour faire afficher toutes les entités (même dans les modes de fonctionnement où la carte n'est pas visible), mais la valeur idéale peut être différente pour chaque couche utilisée.
 
 ## `_default.json`
-Pour avoir accès à la version intégrable, il est important d'avoir `layers.workspace.enabled` à `true`. Si la version non-intégrable est utilisée, la config `workspace` n'est pas nécessaire. Voici un exemple
+Pour avoir accès à la version intégrable, il est important d'avoir `layers.workspace.enabled` à `true`. Si la version non-intégrable est utilisée, la config `workspace` n'est pas nécessaire.
 
 
 
