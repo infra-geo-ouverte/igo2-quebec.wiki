@@ -33,16 +33,15 @@ La version intégrable permet de combiner la carte d'IGO2 avec des filtres et un
 
 ## Types acceptés dans les champs `type`
 Les types sont utilisés pour créer des filtres (pour filtrer en fonction de ce type), afficher des informations (afficher la valeur correspondante au type pour chaque résultat de recherche), et pour trier les résultats de recherche. Voici comment ils sont employés 
-- Types `properties`: Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Chaque `Feature` contient un champ `properties`, qui possède des types (ex. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. 
-- Types `terrAPI`: D'autres types sont permis dans cette application et ils proviennent de terrAPI (voir la [liste de types acceptées de terrAPI](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types)). Parmi ces types, seulement les types qui sont tracés avec une géométrie `Polygon` ou `Multipolygon` sont acceptés. Parmi ces types même, certains sont problématiques (ex. `codes-postaux`), car ils ne retournent rien (voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=codes-postaux&loc=-74.0068,45.7767) qui échoue et voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=mrc&loc=-74.0068,45.7767) de ce qui est retourné avec un type qui fonctionne: `mrc`). Tout type qui retourne rien pour **tous** les résultats de recherche possibles ne sera pas utilisé dans l'application, même si elle est définie dans les fichiers de configuration. Un dernier cas existe: certains types de terrAPI qui respectent les critères de géométrie sont seulement disponibles dans certains endroits au Québec (ex. `arrondissements`). Dans ce cas, le type est accepté dans l'application et les résultats qui n'ont pas d'arrondissements associés auront un `N/D` associé.
 
-Lien pour la documentation de terrAPI: https://geoegl.msp.gouv.qc.ca/apis/terrapi/docs
+- Types `properties`: Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Chaque `Feature` contient un champ `properties`, qui possède des types (ex. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. 
+- Types `terrAPI` ([documentation](https://geoegl.msp.gouv.qc.ca/apis/terrapi/docs)): D'autres types sont permis dans cette application et ils proviennent de terrAPI (voir la [liste de types acceptées de terrAPI](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types)). Parmi ces types, seulement les types qui sont tracés avec une géométrie `Polygon` ou `Multipolygon` sont acceptés. Parmi ces types même, certains sont problématiques (ex. `codes-postaux`), car ils ne retournent rien (voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=codes-postaux&loc=-74.0068,45.7767) qui échoue et voici un [exemple](https://geoegl.msp.gouv.qc.ca/apis/terrapi/locate?type=mrc&loc=-74.0068,45.7767) de ce qui est retourné avec un type qui fonctionne: `mrc`). Tout type qui retourne rien pour **tous** les résultats de recherche possibles ne sera pas utilisé dans l'application, même si elle est définie dans les fichiers de configuration. Un dernier cas existe: certains types de terrAPI qui respectent les critères de géométrie sont seulement disponibles dans certains endroits au Québec (ex. `arrondissements`). Dans ce cas, le type est accepté dans l'application et les résultats qui n'ont pas d'arrondissements associés auront un `N/D` associé.
 
 # Configurations de la version intégrable `useEmbeddedVersion`
 | Configuration | Type | Description |
 | --- | --- | --- |
 | `layerId` | string | Identifiant unique pour la couche (définie dans `_default.json`) |
-| `showMap` | boolean | Permet de contrôler la visibilité de la carte |
+| `showMap` | boolean | Permet de contrôler la visibilité de la carte. Par défaut: false |
 | `simpleFilters` | Object | Permet de définir les filtres qui seront possibles pour filtrer les entités, ce qui sera reflété dans la carte et la liste s'ils sont visibles. Sans la configuration `simpleFilters`, les filtres ne sont pas visibles. |
 | `simpleFeatureList` | Object | Permet de configurer la liste, les attributs qui seront présents pour chaque entité ainsi que la configuration pour le nombre de résultats par page et le triage des résultats. Sans la configuration `simpleFeatureList`, la liste n'est pas visible |
 
@@ -106,8 +105,8 @@ Exemple complet avec la carte, les filtres et la liste:
 | --- | --- | --- |
 | `attributeOrder` | [AttributeOrder](#attributeorder)[] | Configuration des informations qui seront visibles dans la liste pour chaque entité |
 | `sortBy` | [SortBy](#sortby) | Configuration des attributs qui utilisés pour le triage des résultats |
-| `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste |
-| `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste |
+| `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste. Par défaut: false |
+| `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste. Par défaut: false |
 | `paginator` | [Paginator](#paginator) | Configurations pour le paginateur |
 
 
@@ -176,8 +175,8 @@ interface SortBy {
 | --- | --- | --- |
 | `pageSizeOptions` | number[] | Configuration optionelle pour indiquer les options pour le nombre de résultats affichés par page dans la liste. Sans cette configuration, les valeurs de défaut seront appliquées (`[1, 2, 5, 10, 25]`) |
 | `pageSize` | number | Configuration optionelle pour indiquer le nombre de résultats affichés quand l'application est initialisée. Si `pageSize` n'est pas fourni ou que la valeur ne correspond pas à une valeur dans la liste `pageSizeOptions`, la valeur de défaut sera appliquée (le premier nombre dans la liste `pageSizeOptions`) |
-| `showFirstLastPageButtons` | boolean | Indique si les boutons pour sauter à la première/dernière page sont visibles |
-| `showPreviousNextPageButtons` | boolean | Indique si les boutons pour sauter à la prochaine/dernière page sont visibles |
+| `showFirstLastPageButtons` | boolean | Indique si les boutons pour sauter à la première/dernière page sont visibles. Par défaut: true|
+| `showPreviousNextPageButtons` | boolean | Indique si les boutons pour sauter à la prochaine/dernière page sont visibles. Par défaut: true |
 
 ```
 interface Paginator {
