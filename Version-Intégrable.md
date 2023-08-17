@@ -20,10 +20,10 @@ La version intégrable permet de combiner la carte d'IGO2 avec des filtres et un
 
 ### Carte
 - Interagir avec la carte pour visualiser les résultats de recherche
-- Cliquer sur des stations dans la carte pour les voir dans la liste: cliquer sur une station invalidera tous les filtres appliqués
+- Cliquer sur des stations dans la carte pour les voir dans la liste: cliquer sur une station invalidera tous les filtres appliqués jusqu'à ce que les filtres soient effacés, un nouveau tri soit sélectionné, ou le nombre de résultats par page soit modifié (et un alerte apparaitra pour avertir l'usager)
 
 ### Liste
-- Voir les attributs désirés pour chaque station
+- Voir les attributs désirés pour les résultats de recherche
 - Cadrer sur des éléments dans la carte en cliquant sur les titres des stations dans la liste
 - Trier les résultats en fonction de certains attributs
 - Modifier le nombre de résultats par page
@@ -173,6 +173,14 @@ interface SortBy {
     attributeName: string; // the attribute used for the sort
   }
 ```
+
+# Configurations additionelles
+
+## `_base.json`
+Pour le moment, la fonctionalité de la carte est telle que seulement les entités qui sont visibles dans la carte sont actualisés dans l'application, donc il faut mettre un zoom assez petit pour pouvoir voir toutes les entités dans la carte. Une valeur de `map.view.zoom` de `4` est recommendée pour faire afficher toutes les entités (même dans les modes de fonctionnement où la carte n'est pas visible), mais la valeur idéale peut être différente pour chaque couche utilisée.
+
+## `_default.json`
+Pour avoir accès à la version intégrable, il est important d'avoir `layers.workspace.enabled` à `true`. Si la version non-intégrable est utilisée, la config `workspace` n'est pas nécessaire. Voici un exemple
 
 
 
