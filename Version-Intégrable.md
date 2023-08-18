@@ -105,9 +105,11 @@ Exemple complet avec la carte, les filtres et la liste:
 | --- | --- | --- |
 | `attributeOrder` | [AttributeOrder](#attributeorder)[] | Configuration des informations qui seront visibles dans la liste pour chaque entité |
 | `sortBy` | [SortBy](#sortby) | Configuration des attributs qui utilisés pour le tri des résultats |
-| `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste. Par défaut: false |
-| `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste. Par défaut: false |
+| `formatURL` | boolean | Si appliqué, un format spécial sera appliqué pour tout URL affiché dans la liste (un lien cliquable "Site Web" apparaitra). Par défaut: false |
+| `formatEmail` | boolean | Si appliqué, un format spécial sera appliqué pour tout courriel affiché dans la liste (un lien cliquable "Courriel" apparaitra). Par défaut: false |
 | `paginator` | [Paginator](#paginator) | Configurations pour le paginateur |
+
+À noter: les informations sous forme de numéro de téléphone ou de code postal sont automatiquement formattés.
 
 
 # Interfaces Pertinentes 
