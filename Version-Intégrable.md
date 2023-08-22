@@ -169,7 +169,7 @@ Exemple de `attributeOrder`:
 | Champ | Type | Description |
 | --- | --- | --- |
 | `defaultType` | string | Le type qui sera utilisé pour trier les entités dans la liste par défaut. À noter: encore une fois, le type doit être un type qui provient des `properties` de chaque entité ou un type valide de terrAPI (parmi la liste acceptable et qui retourne des types multipolygon ou polygon) |
-| `sortOptions` | [SimpleFilter[]](#simplefilter) | Définit les types qui sont possibles d'utiliser pour faire le tri des résultats dans la liste |
+| `sortOptions` | [SimpleFilter](#simplefilter)[] | Définit les types qui sont possibles d'utiliser pour faire le tri des résultats dans la liste |
 
 ```
 interface SortBy {
