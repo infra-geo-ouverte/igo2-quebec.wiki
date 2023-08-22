@@ -7,8 +7,8 @@
 - [Informations additionnelles](#informations-additionnelles)
 
 # Aperçu
-La version intégrable permet de combiner la carte d'IGO2 avec des filtres et une liste pour afficher les résultats. Les mises-en-pages supportées dans le fichier `config.json` sont les suivantes:
-|| Carte seulement | Liste seulement | Carte et filtres | Carte et liste | Filtres et liste | Carte, filtres et liste |
+La version intégrable permet de combiner la carte d'IGO2 avec des filtres et une liste pour afficher les résultats. La version standard présente toutes les fonctionnalités de IGO2-Québec. Si la version intégrable est activée, elle remplace la version standard et permet à l'utilisateur de filtrer les entités dans la carte, voir les entités filtrées dans une liste, etc. Les mises en pages supportées dans le fichier `config.json` sont les suivantes:
+|| Carte seulement | Liste seulement | Carte et filtres | Carte et liste | Filtres et liste | [Carte, filtres et liste](#exemple-complet-avec-la-carte-les-filtres-et-la-liste) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `showMap`  | true | false | true | true | false | true |
 | `simpleFilters` | non | non | oui | non | oui | oui |
@@ -34,7 +34,7 @@ La version intégrable permet de combiner la carte d'IGO2 avec des filtres et un
 ## Types acceptés dans les champs `type`
 Les types sont utilisés pour créer des filtres (pour filtrer en fonction de ce type), afficher des informations (afficher la valeur correspondante au type pour chaque résultat de recherche), et pour trier les résultats de recherche. Voici comment ils sont employés.
 
-- Types `properties`: Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Chaque `Feature` contient un champ `properties`, qui possède des types (ex. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. 
+- Types `properties`: Toute information par rapport aux résultats possibles de recherche sont storés sous forme d'objets `Feature`. Ces informations existent dans la couche choisie (voir [_default.json](#_defaultjson)). Les `Feature` sont générés par le `workspace` et chaque `Feature` contient un champ `properties`, qui possède des types (ex. "region", "adressebur") et les valeurs associées ("Bas-Saint-Laurent", "70  Rue Saint-Germain Est, Rimouski G5L7J9" respectivement). Les types disponibles dans chaque élément de `properties` dépendent de la couche utilisée. 
 - Types `terrAPI` ([documentation](https://geoegl.msp.gouv.qc.ca/apis/terrapi/docs)): D'autres types sont permis dans cette application et ils proviennent de terrAPI (voir la [liste de types acceptées de terrAPI](https://geoegl.msp.gouv.qc.ca/apis/terrapi/types)). Parmi ces types, seulement les types qui sont tracés avec une géométrie `Polygon` ou `Multipolygon` sont acceptés. Un dernier cas existe: certains types de terrAPI qui respectent les critères de géométrie sont seulement disponibles dans certains endroits au Québec (ex. `arrondissements`). Dans ce cas, le type est accepté dans l'application et les résultats qui n'ont pas d'arrondissements associés auront un `N/D` associé.
 
 Note pour types de terrAPI: Pour tout type de terrAPI, des étapes supplémentaires sont nécessaires à l'initialisation. Donc, pour les grandes couches, l'application pourrait prendre quelque temps à s'initialiser. En raison des limitations de l'API de terrAPI, il se peut que les types de terrAPI soient impossibles à initialiser. Dans ce cas, un message apparaitra et aucun type de terrAPI ne sera utilisé dans l'application. 
@@ -47,20 +47,23 @@ Note pour types de terrAPI: Pour tout type de terrAPI, des étapes supplémentai
 | `simpleFilters` | Object | Permet de définir les filtres qui seront possibles pour filtrer les entités, ce qui sera reflété dans la carte et la liste s'ils sont visibles. Sans la configuration `simpleFilters`, les filtres ne sont pas visibles |
 | `simpleFeatureList` | Object | Permet de configurer la liste, les attributs qui seront présents pour chaque entité ainsi que la configuration pour le nombre de résultats par page et le tri des résultats. Sans la configuration `simpleFeatureList`, la liste n'est pas visible |
 
-Exemple complet avec la carte, les filtres et la liste:
+## Exemple complet avec la carte, les filtres et la liste:
+
+![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/cafec148-4423-4903-8589-5756de9db7dc)
+
 ```
   "useEmbeddedVersion": {
     "layerId": "dq2",
     "showMap": true,
     "simpleFilters": {
       "filters": [
-      {"type": "region", "description": "Région"},
-      {"type": "mrc", "description": "MRC"},
-      {"type": "responsable", "description": "Responsable"},
-      {"type": "arrondissements", "description": "Arrondissement"}
-    ],
-    "uniqueType": "adressebur"
-  },
+        {"type": "region", "description": "Région"},
+        {"type": "mrc", "description": "MRC"},
+        {"type": "responsable", "description": "Responsable"},
+        {"type": "arrondissements", "description": "Arrondissement"}
+      ],
+      "uniqueType": "adressebur"
+    },
     "simpleFeatureList": {
       "attributeOrder": [
         {"type": "adressebur", "header": "small"},
@@ -92,8 +95,6 @@ Exemple complet avec la carte, les filtres et la liste:
     }
   }
 ```
-
-![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/cafec148-4423-4903-8589-5756de9db7dc)
 
 # Configurations des filtres `simpleFilters`
 | Configuration | Type | Description |
@@ -147,6 +148,9 @@ interface AttributeOrder {
 ```
 
 Exemple de `attributeOrder`:
+
+![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/34abb596-a98e-469f-bf15-6382ca678cc1)
+
 ```
 "attributeOrder": [
   {"type": "adressebur", "header": "small"},
@@ -160,8 +164,6 @@ Exemple de `attributeOrder`:
   {"type": "arrondissements", "description": "Arrondissement"}
 ]
 ```
-![image](https://github.com/infra-geo-ouverte/igo2-quebec/assets/132291945/34abb596-a98e-469f-bf15-6382ca678cc1)
-
 
 ### `SortBy`
 | Champ | Type | Description |
@@ -199,8 +201,100 @@ interface Paginator {
 ## `_base.json`
 Pour le moment, la fonctionnalité de la carte est telle que seulement les entités qui sont visibles dans la carte sont actualisés dans l'application, donc il faut mettre un numéro de `map.view.zoom` assez petit pour pouvoir voir toutes les entités dans la carte à l'initialisation pour avoir accès à toutes les entités dès le lancement de l'application. À noter: la valeur idéale peut être différente pour chaque couche utilisée selon l'emplacement des entités dans la carte.
 
+Configuration complète utilisée (pour [cet apreçu](#exemple-complet-avec-la-carte-les-filtres-et-la-liste)):
+```
+{
+  "map": {
+    "view": {
+      "projection": "EPSG:3857",
+      "center": [-71.938087, 48.446975],
+      "zoom": 4,
+      "maxZoom": 19,
+      "maxZoomOnExtent": 17,
+      "geolocate": false,
+      "alwaysTracking": false,
+      "enableHighAccuracy": false
+    },
+    "controls" : {
+      "scaleLine": {
+        "target": "scaleLine"
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "carte_gouv_qc",
+      "title": "Plan",
+      "visible": true,
+      "baseLayer": true,
+      "sourceOptions": {
+        "url": "https://geoegl.msp.gouv.qc.ca/apis/carto/tms/1.0.0/carte_gouv_qc_ro@EPSG_3857/{z}/{x}/{-y}.png",
+        "attributions": "© <a href='http://www.droitauteur.gouv.qc.ca/copyright.php' target='_blank'><img src='https://geoegl.msp.gouv.qc.ca/gouvouvert/public/images/quebec/gouv_qc_logo.png' width='64' height='14'>Gouvernement du Québec</a> / <a href='https://www.igouverte.org/' target='_blank'>IGO2</a>",
+        "type": "xyz",
+        "maxZoom": 19,
+        "crossOrigin": "anonymous"
+      }
+    },
+    {
+      "title": "Imagerie",
+      "baseLayer": true,
+      "visible": false,
+      "sourceOptions": {
+        "url": "https://geoegl.msp.gouv.qc.ca/apis/carto/tms/1.0.0/orthos@EPSG_3857/{z}/{x}/{-y}.jpeg",
+        "attributions": "© <a href='http://www.droitauteur.gouv.qc.ca/copyright.php' target='_blank'><img src='https://geoegl.msp.gouv.qc.ca/gouvouvert/public/images/quebec/gouv_qc_logo.png' width='64' height='14'>Gouvernement du Québec</a> / <a href='https://www.igouverte.org/' target='_blank'>IGO2</a>",
+        "type": "xyz",
+        "maxZoom": 19,
+        "crossOrigin": "anonymous"
+      }
+    }
+  ],
+  "toolbar": [
+    "searchResults"
+  ],
+  "tools": [    
+    {
+      "name": "searchResults"
+    }
+  ]
+}
+
+```
+
 ## `_default.json`
 Pour avoir accès à la version intégrable, il est important d'avoir `layers.workspace.enabled` à `true`. Si la version non-intégrable est utilisée, la config `workspace` n'est pas nécessaire.
+
+Configuration complète utilisée (pour [cet aperçu](#exemple-complet-avec-la-carte-les-filtres-et-la-liste)):
+```
+{
+  "uri": "_default",
+  "base": "_base",
+  "layers": [
+    {
+      "title": "WFS",
+      "id": "dq2",
+      "sourceOptions": {
+        "type": "wms",
+        "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi",
+        "params": {
+          "layers": "MSP_DIRECTION_REG_COG_P_V"
+        },
+        "urlWFS": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi",
+        "paramsWFS": {
+          "featureTypes": "MSP_DIRECTION_REG_COG_P_V",
+          "fieldNameGeometry": "geometry",
+          "outputFormat": "geojson"
+        },
+        "queryable": true,
+        "queryLayerFeatures": true
+      },
+      "workspace": {
+        "enabled": true
+      }
+    }
+  ]
+}
+
+```
 
 # Informations additionnelles 
 
