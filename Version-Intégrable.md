@@ -200,7 +200,7 @@ interface Paginator {
 Pour le moment, la fonctionnalité de la carte est telle que seulement les entités qui sont visibles dans la carte sont actualisés dans l'application, donc il faut mettre un numéro de `map.view.zoom` assez petit pour pouvoir voir toutes les entités dans la carte à l'initialisation pour avoir accès à toutes les entités dès le lancement de l'application. À noter: la valeur idéale peut être différente pour chaque couche utilisée selon l'emplacement des entités dans la carte.
 
 ## `_default.json`
-Pour avoir accès à la version intégrable, il est important d'avoir `layers.workspace.enabled` à `true`. Si la version non-intégrable est utilisée, la config `workspace` n'est pas nécessaire. Si le workspace n'est pas `enabled`, la version standard sera lancée.
+Pour avoir accès à la version intégrable, il est important d'avoir `layers.workspace.enabled` à `true`. Si la version non-intégrable est utilisée, la config `workspace` n'est pas nécessaire.
 
 # Informations additionnelles 
 
